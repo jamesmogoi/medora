@@ -67,50 +67,73 @@ const products = [
 export default function Home() {
   return (
     <main>
-      {/* HERO */}
-      <section className="h-[88vh] flex flex-col items-center justify-center text-center px-6 border-b border-[#E0D9D0]">
-        <p className="text-[10px] tracking-[0.4em] uppercase text-[#9A9189] mb-8">
-          Spring Summer 2026
-        </p>
-        <h1
-          style={{ fontFamily: "var(--font-serif)" }}
-          className="text-7xl md:text-9xl tracking-[0.08em] uppercase text-[#1C1A18] mb-6"
-        >
-          Mēdora
-        </h1>
-        <p className="text-[10px] tracking-[0.35em] uppercase text-[#9A9189] mb-12">
-          Crafted for style. Designed for life.
-        </p>
-        <Link
-          href="/shop"
-          className="border border-[#1C1A18] text-[#1C1A18] text-[10px] tracking-[0.25em] uppercase px-12 py-3.5 hover:bg-[#1C1A18] hover:text-[#F7F5F2] transition-all duration-300"
-        >
-          Shop Collection
-        </Link>
+      {/* ═══════════════ HERO — full-bleed, no crop ═══════════════ */}
+      <section className="relative w-full aspect-[16/9] flex flex-col items-center justify-center text-center px-6 overflow-hidden">
+        {/* Full bleed image — renders at native 1920×1080 */}
+        <Image
+          src="/images/KUJICAM_1777712978950_developed.jpg"
+          alt="Mēdora Spring Summer 2026"
+          fill
+          className="object-cover hero-enter"
+          sizes="100vw"
+          priority
+        />
+        {/* Dark gradient overlay — more cinematic than flat color */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#1C1A18]/50 via-[#1C1A18]/20 to-transparent" />
+
+        {/* Content — staggered entrance */}
+        <div className="relative z-10 flex flex-col items-center">
+          <p className="text-[10px] tracking-[0.4em] uppercase text-[#F7F5F2] opacity-80 mb-8 hero-text-enter">
+            Spring Summer 2026
+          </p>
+          <h1
+            style={{ fontFamily: "var(--font-serif)" }}
+            className="text-7xl md:text-9xl tracking-[0.08em] uppercase text-[#F7F5F2] mb-6 hero-text-enter-delay"
+          >
+            Mēdora
+          </h1>
+          <p className="text-[10px] tracking-[0.35em] uppercase text-[#F7F5F2] opacity-70 mb-12 hero-text-enter-delay-2">
+            Crafted for style. Designed for life.
+          </p>
+          <Link
+            href="/shop"
+            className="hero-text-enter-delay-3 border border-[#F7F5F2]/80 text-[#F7F5F2] text-[10px] tracking-[0.25em] uppercase px-14 py-4 backdrop-blur-sm bg-white/5 hover:bg-[#F7F5F2] hover:text-[#1C1A18] transition-all duration-500"
+          >
+            Shop Collection
+          </Link>
+        </div>
+
+        {/* Scroll indicator */}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 hero-text-enter-delay-3">
+          <div className="w-px h-8 bg-gradient-to-b from-transparent to-[#F7F5F2]/60" />
+        </div>
       </section>
 
-      {/* CATEGORY ROW */}
-      <section className="py-16 border-b border-[#E0D9D0]">
+      {/* ═══════════════ CATEGORY ROW ═══════════════ */}
+      <section className="py-20 border-b border-[#E0D9D0] reveal">
         <div className="max-w-7xl mx-auto px-6">
+          <p className="text-center text-[9px] tracking-[0.35em] uppercase text-[#9A9189] mb-12">
+            Shop by Category
+          </p>
           <div
-            className="flex gap-10 overflow-x-auto justify-center"
+            className="flex gap-12 overflow-x-auto justify-center"
             style={{ scrollbarWidth: "none" }}
           >
             {categories.map((cat) => (
               <Link
                 key={cat.slug}
                 href={`/shop?category=${cat.slug}`}
-                className="flex flex-col items-center gap-4 min-w-[110px] group"
+                className="flex flex-col items-center gap-5 min-w-[110px] group"
               >
-                <div className="w-[100px] h-[100px] rounded-full overflow-hidden bg-[#EDE8E0] relative">
+                <div className="w-[110px] h-[110px] rounded-full overflow-hidden bg-[#EDE8E0] relative ring-1 ring-[#E0D9D0] group-hover:ring-[#1C1A18] transition-all duration-500">
                   <Image
                     src={cat.image}
                     alt={cat.name}
                     fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="object-cover group-hover:scale-110 transition-transform duration-700"
                   />
                 </div>
-                <span className="text-[10px] tracking-[0.2em] uppercase text-[#1C1A18] text-center whitespace-nowrap">
+                <span className="text-[9px] tracking-[0.25em] uppercase text-[#9A9189] group-hover:text-[#1C1A18] text-center whitespace-nowrap transition-colors duration-300">
                   {cat.name}
                 </span>
               </Link>
@@ -119,15 +142,20 @@ export default function Home() {
         </div>
       </section>
 
-      {/* NEW ARRIVALS GRID */}
-      <section className="py-20">
+      {/* ═══════════════ NEW ARRIVALS GRID ═══════════════ */}
+      <section className="py-24 reveal">
         <div className="max-w-7xl mx-auto px-6">
-          <h2
-            style={{ fontFamily: "var(--font-serif)" }}
-            className="text-center text-2xl tracking-[0.15em] uppercase mb-14"
-          >
-            New Arrivals
-          </h2>
+          <div className="text-center mb-16">
+            <p className="text-[9px] tracking-[0.35em] uppercase text-[#9A9189] mb-4">
+              Just Landed
+            </p>
+            <h2
+              style={{ fontFamily: "var(--font-serif)" }}
+              className="text-2xl tracking-[0.15em] uppercase"
+            >
+              New Arrivals
+            </h2>
+          </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-[#E0D9D0]">
             {products.map((p) => (
@@ -142,14 +170,14 @@ export default function Home() {
                     src={p.image}
                     alt={`${p.name} – ${p.subtitle}`}
                     fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-700"
+                    className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
                   {/* NEW tag */}
-                  <span className="absolute top-3 left-3 text-[9px] tracking-[0.2em] uppercase text-[#1C1A18]">
+                  <span className="absolute top-4 left-4 text-[8px] tracking-[0.3em] uppercase text-[#1C1A18] bg-[#F7F5F2]/80 backdrop-blur-sm px-2.5 py-1">
                     {p.tag}
                   </span>
                   {/* Wishlist */}
-                  <button className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                  <button className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-1 group-hover:translate-y-0">
                     <svg
                       width="16"
                       height="16"
@@ -161,10 +189,16 @@ export default function Home() {
                       <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
                     </svg>
                   </button>
+                  {/* Quick Shop overlay — appears on hover */}
+                  <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#1C1A18]/60 to-transparent h-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-4">
+                    <span className="text-[8px] tracking-[0.3em] uppercase text-[#F7F5F2]">
+                      Quick View
+                    </span>
+                  </div>
                 </div>
 
                 {/* Info */}
-                <div className="flex items-start justify-between px-3 pt-4 pb-6">
+                <div className="flex items-start justify-between px-4 pt-5 pb-7">
                   <div>
                     <p className="text-[10px] tracking-[0.15em] uppercase text-[#1C1A18]">
                       {p.name}
@@ -182,10 +216,10 @@ export default function Home() {
           </div>
 
           {/* View All */}
-          <div className="text-center mt-14">
+          <div className="text-center mt-16">
             <Link
               href="/shop"
-              className="text-[10px] tracking-[0.3em] uppercase border-b border-[#1C1A18] pb-0.5 hover:text-[#9A9189] hover:border-[#9A9189] transition-colors"
+              className="link-underline text-[10px] tracking-[0.3em] uppercase text-[#1C1A18] pb-1 hover:text-[#9A9189] transition-colors duration-300"
             >
               View All Bags
             </Link>
@@ -193,25 +227,39 @@ export default function Home() {
         </div>
       </section>
 
-      {/* EDITORIAL STRIP */}
-      <section className="py-24 bg-[#1C1A18] text-center px-6">
-        <p
-          style={{ fontFamily: "var(--font-serif)" }}
-          className="text-3xl md:text-4xl text-[#F7F5F2] tracking-[0.15em] uppercase italic leading-relaxed"
-        >
-          Crafted in Nairobi.
-          <br />
-          Worn everywhere.
-        </p>
+      {/* ═══════════════ EDITORIAL STRIP ═══════════════ */}
+      <section className="py-28 bg-[#1C1A18] text-center px-6 reveal">
+        <div className="max-w-2xl mx-auto">
+          <div className="w-8 h-px bg-[#F7F5F2]/30 mx-auto mb-10" />
+          <p
+            style={{ fontFamily: "var(--font-serif)" }}
+            className="text-3xl md:text-[40px] text-[#F7F5F2] tracking-[0.12em] uppercase italic leading-[1.6]"
+          >
+            Crafted in Nairobi.
+            <br />
+            Worn everywhere.
+          </p>
+          <div className="w-8 h-px bg-[#F7F5F2]/30 mx-auto mt-10" />
+        </div>
       </section>
 
-      {/* INSTAGRAM / LIFESTYLE ROW */}
-      <section className="py-20 border-t border-[#E0D9D0]">
+      {/* ═══════════════ INSTAGRAM / LIFESTYLE ROW ═══════════════ */}
+      <section className="py-24 border-t border-[#E0D9D0] reveal">
         <div className="max-w-7xl mx-auto px-6">
-          <p className="text-center text-[10px] tracking-[0.3em] uppercase text-[#9A9189] mb-12">
-            @medora.ke
-          </p>
-          <div className="grid grid-cols-3 md:grid-cols-6 gap-px bg-[#E0D9D0]">
+          <div className="text-center mb-14">
+            <p className="text-[9px] tracking-[0.35em] uppercase text-[#9A9189] mb-3">
+              Follow Along
+            </p>
+            <a
+              href="https://instagram.com/medora.ke"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-underline text-[11px] tracking-[0.2em] uppercase text-[#1C1A18] pb-0.5"
+            >
+              @medora.ke
+            </a>
+          </div>
+          <div className="grid grid-cols-3 md:grid-cols-6 gap-1">
             {[
               "/images/655209894_18066498959664763_464052593470235368_n.webp",
               "/images/655996484_18066500891664763_3862381845432768320_n.webp",
@@ -222,14 +270,15 @@ export default function Home() {
             ].map((src, i) => (
               <div
                 key={i}
-                className="relative aspect-square overflow-hidden bg-[#EDE8E0] group"
+                className="relative aspect-square overflow-hidden bg-[#EDE8E0] group cursor-pointer"
               >
                 <Image
                   src={src}
                   alt="Mēdora lifestyle"
                   fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
                 />
+                <div className="absolute inset-0 bg-[#1C1A18]/0 group-hover:bg-[#1C1A18]/15 transition-colors duration-500" />
               </div>
             ))}
           </div>

@@ -133,30 +133,35 @@ export default function ShopPage() {
   return (
     <main>
       {/* PAGE HEADER */}
-      <div className="border-b border-[#E0D9D0] px-6 py-8 max-w-7xl mx-auto flex items-center justify-between">
-        <h1
-          style={{ fontFamily: "var(--font-serif)" }}
-          className="text-2xl tracking-[0.1em] uppercase"
-        >
-          All Bags
-        </h1>
+      <div className="border-b border-[#E0D9D0] px-6 py-10 max-w-7xl mx-auto flex items-center justify-between">
+        <div>
+          <p className="text-[9px] tracking-[0.35em] uppercase text-[#9A9189] mb-2">
+            Collection
+          </p>
+          <h1
+            style={{ fontFamily: "var(--font-serif)" }}
+            className="text-2xl tracking-[0.1em] uppercase"
+          >
+            All Bags
+          </h1>
+        </div>
         <p className="text-[10px] tracking-widest uppercase text-[#9A9189]">
-          {filtered.length} pieces
+          {filtered.length} piece{filtered.length !== 1 ? "s" : ""}
         </p>
       </div>
 
       {/* FILTER BAR */}
-      <div className="sticky top-0 z-10 bg-[#F7F5F2] border-b border-[#E0D9D0]">
+      <div className="sticky top-16 z-10 bg-[#F7F5F2]/90 backdrop-blur-md border-b border-[#E0D9D0]/60">
         <div className="max-w-7xl mx-auto px-6">
           <div
-            className="flex gap-8 overflow-x-auto"
+            className="flex gap-10 overflow-x-auto"
             style={{ scrollbarWidth: "none" }}
           >
             {filters.map((f) => (
               <button
                 key={f.value}
                 onClick={() => setActive(f.value)}
-                className={`py-4 text-[10px] tracking-[0.25em] uppercase whitespace-nowrap border-b-[1.5px] transition-colors duration-200 ${
+                className={`py-4 text-[10px] tracking-[0.25em] uppercase whitespace-nowrap border-b-[1.5px] transition-all duration-300 ${
                   active === f.value
                     ? "border-[#1C1A18] text-[#1C1A18]"
                     : "border-transparent text-[#9A9189] hover:text-[#1C1A18]"
@@ -170,7 +175,7 @@ export default function ShopPage() {
       </div>
 
       {/* PRODUCT GRID */}
-      <div className="max-w-7xl mx-auto px-6 py-12">
+      <div className="max-w-7xl mx-auto px-6 py-14">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-[#E0D9D0]">
           {filtered.map((p) => (
             <Link
@@ -184,12 +189,12 @@ export default function ShopPage() {
                   src={p.image}
                   alt={`${p.name} – ${p.subtitle}`}
                   fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-700"
+                  className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
-                <span className="absolute top-3 left-3 text-[9px] tracking-[0.2em] uppercase text-[#1C1A18]">
+                <span className="absolute top-4 left-4 text-[8px] tracking-[0.3em] uppercase text-[#1C1A18] bg-[#F7F5F2]/80 backdrop-blur-sm px-2.5 py-1">
                   {p.tag}
                 </span>
-                <button className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                <button className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-1 group-hover:translate-y-0">
                   <svg
                     width="16"
                     height="16"
@@ -201,10 +206,16 @@ export default function ShopPage() {
                     <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
                   </svg>
                 </button>
+                {/* Quick View hover overlay */}
+                <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#1C1A18]/60 to-transparent h-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-4">
+                  <span className="text-[8px] tracking-[0.3em] uppercase text-[#F7F5F2]">
+                    Quick View
+                  </span>
+                </div>
               </div>
 
               {/* Info */}
-              <div className="flex items-start justify-between px-3 pt-4 pb-6 bg-[#F7F5F2]">
+              <div className="flex items-start justify-between px-4 pt-5 pb-7 bg-[#F7F5F2]">
                 <div>
                   <p className="text-[10px] tracking-[0.15em] uppercase text-[#1C1A18]">
                     {p.name}

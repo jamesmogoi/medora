@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Bodoni_Moda, Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 
 const bodoni = Bodoni_Moda({
   variable: "--font-serif",
@@ -18,9 +19,36 @@ const inter = Inter({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+};
+
 export const metadata: Metadata = {
-  title: "Mēdora — Crafted for Style. Designed for Life.",
-  description: "Nairobi-based luxury handbags.",
+  metadataBase: new URL("https://medora.ke"),
+  title: {
+    template: "%s | Mēdora",
+    default: "Mēdora — Crafted for Style. Designed for Life.",
+  },
+  description:
+    "Mēdora is a Nairobi-based luxury handbag brand. Shop The Shopper Tote, The Lune Bag and more.",
+  keywords: [
+    "handbags",
+    "luxury bags",
+    "nairobi",
+    "kenya",
+    "tote bags",
+    "medora",
+  ],
+  openGraph: {
+    type: "website",
+    locale: "en_KE",
+    url: "https://medora.ke",
+    siteName: "Mēdora",
+    title: "Mēdora — Crafted for Style. Designed for Life.",
+    description: "Nairobi-based luxury handbags.",
+  },
 };
 
 export default function RootLayout({
@@ -30,9 +58,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${bodoni.variable} ${inter.variable}`}>
-      <body className="min-h-full flex flex-col antialiased">
+      <body className="min-h-full flex flex-col antialiased bg-[#F7F5F2] text-[#1C1A18]">
         <Navbar />
-        {children}
+        <div className="flex-1">{children}</div>
+        <Footer />
       </body>
     </html>
   );
