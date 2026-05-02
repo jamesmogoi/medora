@@ -151,9 +151,9 @@ export default function ProductPage() {
 
       <div className="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20">
         {/* LEFT — Image panel with accent background */}
-        <div className="flex gap-3">
-          {/* Thumbnails */}
-          <div className="flex flex-col gap-2.5">
+        <div className="flex flex-col-reverse md:flex-row gap-3">
+          {/* Thumbnails — horizontal row on mobile, vertical column on desktop */}
+          <div className="flex flex-row md:flex-col gap-2.5 overflow-x-auto md:overflow-x-visible" style={{ scrollbarWidth: "none" }}>
             {allImages.map((src, i) => (
               <button
                 key={i}
@@ -164,7 +164,7 @@ export default function ProductPage() {
                   borderColor:
                     i === activeImage ? selectedColor.swatch : "transparent",
                 }}
-                className="w-16 h-20 relative overflow-hidden border transition-all duration-400 shrink-0 hover:opacity-80"
+                className="w-16 h-20 md:w-16 md:h-20 relative overflow-hidden border transition-all duration-400 shrink-0 hover:opacity-80"
               >
                 <Image src={src} alt="" fill className="object-cover" />
               </button>

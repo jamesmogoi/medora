@@ -88,7 +88,7 @@ export default function Home() {
           </p>
           <h1
             style={{ fontFamily: "var(--font-serif)" }}
-            className="text-7xl md:text-9xl tracking-[0.08em] uppercase text-[#F7F5F2] mb-6 hero-text-enter-delay"
+            className="text-5xl md:text-9xl tracking-[0.08em] uppercase text-[#F7F5F2] mb-6 hero-text-enter-delay"
           >
             Mēdora
           </h1>
