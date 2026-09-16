@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+/*
+  NOTE: these are plain custom properties on :root, not a Tailwind v4 @theme
+  block, so Tailwind generates no utilities from them, and no component reads
+  them either: every colour in app/ is an arbitrary hex literal. The block is
+  currently documentation, not a system. Migrating the components onto tokens
+  is a separate job; the values here are kept truthful in the meantime.
+
+  --color-muted was #9A9189, which measures 2.84:1 on this ground and fails
+  WCAG AA for small text by a wide margin. It carried every eyebrow, product
+  subtitle and footer line on the site, all of them set at 9px or 10px.
+  #6E665E measures 5.18:1.
+*/
 :root {
   --color-background: #F7F5F2;
   --color-foreground: #1C1A18;
@@ -8,7 +20,7 @@
   --color-olive: #4A5240;
   --color-burgundy: #5C2D35;
   --color-tan: #A0724A;
-  --color-muted: #9A9189;
+  --color-muted: #6E665E;
   --color-border: #E0D9D0;
 }
 
@@ -167,5 +179,5 @@ h1, h2, h3 {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #9A9189;
+  background: #6E665E;
 }

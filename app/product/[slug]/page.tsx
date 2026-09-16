@@ -132,14 +132,14 @@ export default function ProductPage() {
       <div className="max-w-7xl mx-auto px-6 pt-8 pb-0 flex gap-2 items-center">
         <Link
           href="/"
-          className="link-underline text-[9px] tracking-[0.2em] uppercase text-[#9A9189] hover:text-[#1C1A18] transition-colors duration-300"
+          className="link-underline text-[9px] tracking-[0.2em] uppercase text-[#6E665E] hover:text-[#1C1A18] transition-colors duration-300"
         >
           Home
         </Link>
         <span className="text-[#D4C5B0] text-[9px] mx-1">/</span>
         <Link
           href="/shop"
-          className="link-underline text-[9px] tracking-[0.2em] uppercase text-[#9A9189] hover:text-[#1C1A18] transition-colors duration-300"
+          className="link-underline text-[9px] tracking-[0.2em] uppercase text-[#6E665E] hover:text-[#1C1A18] transition-colors duration-300"
         >
           Shop
         </Link>
@@ -187,7 +187,7 @@ export default function ProductPage() {
               New
             </span>
             {/* Image counter */}
-            <span className="absolute bottom-4 left-4 text-[9px] tracking-[0.15em] text-[#9A9189]/70">
+            <span className="absolute bottom-4 left-4 text-[9px] tracking-[0.15em] text-[#6E665E]/70">
               {activeImage + 1} / {allImages.length}
             </span>
           </div>
@@ -208,13 +208,13 @@ export default function ProductPage() {
             </p>
           </div>
 
-          <p className="text-[10px] tracking-[0.2em] uppercase text-[#9A9189] mb-8">
+          <p className="text-[10px] tracking-[0.2em] uppercase text-[#6E665E] mb-8">
             Canvas {selectedColor.name}
           </p>
 
           {/* Color swatches */}
           <div className="mb-10">
-            <p className="text-[9px] tracking-[0.3em] uppercase text-[#9A9189] mb-4">
+            <p className="text-[9px] tracking-[0.3em] uppercase text-[#6E665E] mb-4">
               Colour —{" "}
               <span className="text-[#1C1A18]">{selectedColor.name}</span>
             </p>
@@ -239,7 +239,7 @@ export default function ProductPage() {
           </div>
 
           {/* Description */}
-          <p className="text-[12px] leading-[2] text-[#9A9189] mb-10 max-w-sm">
+          <p className="text-[12px] leading-[2] text-[#6E665E] mb-10 max-w-sm">
             The Shopper Tote is Mēdora&apos;s signature piece — a structured
             carry-all built for the modern Nairobi woman. Crafted from premium
             canvas with vegetable-tanned leather handles and antique brass
@@ -285,7 +285,7 @@ export default function ProductPage() {
                   }
                   className="w-full flex items-center justify-between py-5 text-[10px] tracking-[0.2em] uppercase text-[#1C1A18] group"
                 >
-                  <span className="group-hover:text-[#9A9189] transition-colors duration-300">
+                  <span className="group-hover:text-[#6E665E] transition-colors duration-300">
                     {acc.title}
                   </span>
                   <ChevronDown
@@ -311,7 +311,7 @@ export default function ProductPage() {
                     {acc.content.map((line) => (
                       <li
                         key={line}
-                        className="text-[11px] text-[#9A9189] tracking-wide leading-relaxed flex items-start gap-3"
+                        className="text-[11px] text-[#6E665E] tracking-wide leading-relaxed flex items-start gap-3"
                       >
                         <span
                           className="mt-[7px] w-1 h-1 rounded-full shrink-0 transition-colors duration-500"
@@ -332,7 +332,7 @@ export default function ProductPage() {
       <section className="py-24 border-t border-[#E0D9D0] reveal">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
-            <p className="text-[9px] tracking-[0.35em] uppercase text-[#9A9189] mb-4">
+            <p className="text-[9px] tracking-[0.35em] uppercase text-[#6E665E] mb-4">
               Complete the Look
             </p>
             <h2
@@ -368,7 +368,7 @@ export default function ProductPage() {
                     <p className="text-[10px] tracking-[0.15em] uppercase text-[#1C1A18]">
                       {p.name}
                     </p>
-                    <p className="text-[10px] text-[#9A9189] mt-1">
+                    <p className="text-[10px] text-[#6E665E] mt-1">
                       {p.subtitle}
                     </p>
                   </div>

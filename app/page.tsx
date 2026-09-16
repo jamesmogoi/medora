@@ -68,7 +68,12 @@ export default function Home() {
   return (
     <main>
       {/* ═══════════════ HERO — full-bleed, no crop ═══════════════ */}
-      <section className="relative w-full aspect-[16/9] flex flex-col items-center justify-center text-center px-6 overflow-hidden">
+      {/* 16/9 is a desktop ratio and it was applied at every width. At 360 it
+          resolves to 200px of container holding 246px of content, and
+          overflow-hidden then cut 43px off the bottom of the Shop Collection
+          button, measured. The ratio is now desktop only; phones get a height
+          that fits what is inside it. */}
+      <section className="relative w-full min-h-[520px] md:min-h-0 md:aspect-[16/9] flex flex-col items-center justify-center text-center px-6 overflow-hidden">
         {/* Full bleed image — renders at native 1920×1080 */}
         <Image
           src="/images/KUJICAM_1777712978950_developed.jpg"
@@ -112,11 +117,16 @@ export default function Home() {
       {/* ═══════════════ CATEGORY ROW ═══════════════ */}
       <section className="py-20 border-b border-[#E0D9D0] reveal">
         <div className="max-w-7xl mx-auto px-6">
-          <p className="text-center text-[9px] tracking-[0.35em] uppercase text-[#9A9189] mb-12">
+          <p className="text-center text-[9px] tracking-[0.35em] uppercase text-[#6E665E] mb-12">
             Shop by Category
           </p>
+          {/* justify-center with overflow-x-auto loses the left overflow:
+              centring 525px of track in 308px puts Tote Bags at x -193, and
+              scrollLeft cannot go below 0, so it was unreachable by any
+              gesture. Start-aligned and full bleed below md:, centred above
+              it where the track fits without overflowing at all. */}
           <div
-            className="flex gap-12 overflow-x-auto justify-center"
+            className="flex gap-8 md:gap-12 overflow-x-auto justify-start md:justify-center -mx-6 px-6 md:mx-0 md:px-0"
             style={{ scrollbarWidth: "none" }}
           >
             {categories.map((cat) => (
@@ -130,10 +140,11 @@ export default function Home() {
                     src={cat.image}
                     alt={cat.name}
                     fill
+                    sizes="110px"
                     className="object-cover group-hover:scale-110 transition-transform duration-700"
                   />
                 </div>
-                <span className="text-[9px] tracking-[0.25em] uppercase text-[#9A9189] group-hover:text-[#1C1A18] text-center whitespace-nowrap transition-colors duration-300">
+                <span className="text-[9px] tracking-[0.25em] uppercase text-[#6E665E] group-hover:text-[#1C1A18] text-center whitespace-nowrap transition-colors duration-300">
                   {cat.name}
                 </span>
               </Link>
@@ -146,7 +157,7 @@ export default function Home() {
       <section className="py-24 reveal">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
-            <p className="text-[9px] tracking-[0.35em] uppercase text-[#9A9189] mb-4">
+            <p className="text-[9px] tracking-[0.35em] uppercase text-[#6E665E] mb-4">
               Just Landed
             </p>
             <h2
@@ -159,10 +170,15 @@ export default function Home() {
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-[#E0D9D0]">
             {products.map((p) => (
+              /* The wishlist control used to be a <button> inside this
+                 <a>. Interactive content cannot nest inside an anchor: it is
+                 invalid HTML, and in practice clicking the heart navigated to
+                 the product instead of saving it. The button is now a sibling
+                 of the link, positioned over it. */
+              <div key={p.slug} className="group relative bg-[#F7F5F2]">
               <Link
                 href={`/product/${p.slug}`}
-                key={p.slug}
-                className="group cursor-pointer bg-[#F7F5F2]"
+                className="block cursor-pointer"
               >
                 {/* Image */}
                 <div className="relative aspect-[4/5] overflow-hidden bg-[#EDE8E0]">
@@ -170,25 +186,13 @@ export default function Home() {
                     src={p.image}
                     alt={`${p.name} – ${p.subtitle}`}
                     fill
+                    sizes="(max-width: 768px) 50vw, 320px"
                     className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
                   {/* NEW tag */}
                   <span className="absolute top-4 left-4 text-[8px] tracking-[0.3em] uppercase text-[#1C1A18] bg-[#F7F5F2]/80 backdrop-blur-sm px-2.5 py-1">
                     {p.tag}
                   </span>
-                  {/* Wishlist */}
-                  <button className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-1 group-hover:translate-y-0">
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="#1C1A18"
-                      strokeWidth="1.2"
-                    >
-                      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-                    </svg>
-                  </button>
                   {/* Quick Shop overlay — appears on hover */}
                   <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#1C1A18]/60 to-transparent h-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-4">
                     <span className="text-[8px] tracking-[0.3em] uppercase text-[#F7F5F2]">
@@ -197,21 +201,46 @@ export default function Home() {
                   </div>
                 </div>
 
-                {/* Info */}
-                <div className="flex items-start justify-between px-4 pt-5 pb-7">
+                {/* Info. The price used to be pinned right on the same row
+                    as the title. In a two column grid at 360 that left the
+                    title 57px of measured width, so every multi-word name
+                    broke one word per line: THE / SHOPPER / TOTE at 45px tall
+                    against THE MINI at 15px, and the card feet went ragged.
+                    Price drops to its own row until sm:, where the column is
+                    wide enough to hold both. */}
+                <div className="flex flex-col gap-1 px-4 pt-5 pb-7 sm:flex-row sm:items-start sm:justify-between sm:gap-0">
                   <div>
                     <p className="text-[10px] tracking-[0.15em] uppercase text-[#1C1A18]">
                       {p.name}
                     </p>
-                    <p className="text-[10px] text-[#9A9189] mt-1">
+                    <p className="text-[10px] text-[#6E665E] mt-1">
                       {p.subtitle}
                     </p>
                   </div>
-                  <p className="text-[10px] tracking-wider text-[#1C1A18] shrink-0 ml-3">
+                  <p className="text-[10px] tracking-wider text-[#1C1A18] shrink-0 sm:ml-3">
                     {p.price}
                   </p>
                 </div>
               </Link>
+
+              <button
+                type="button"
+                aria-label={`Save ${p.name}, ${p.subtitle}, to your wishlist`}
+                className="absolute top-4 right-4 z-10 opacity-0 transition-all duration-300 translate-y-1 group-hover:translate-y-0 group-hover:opacity-100 focus-visible:opacity-100"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#1C1A18"
+                  strokeWidth="1.2"
+                  aria-hidden="true"
+                >
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+              </button>
+              </div>
             ))}
           </div>
 
@@ -219,7 +248,7 @@ export default function Home() {
           <div className="text-center mt-16">
             <Link
               href="/shop"
-              className="link-underline text-[10px] tracking-[0.3em] uppercase text-[#1C1A18] pb-1 hover:text-[#9A9189] transition-colors duration-300"
+              className="link-underline text-[10px] tracking-[0.3em] uppercase text-[#1C1A18] pb-1 hover:text-[#6E665E] transition-colors duration-300"
             >
               View All Bags
             </Link>
@@ -247,7 +276,7 @@ export default function Home() {
       <section className="py-24 border-t border-[#E0D9D0] reveal">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-14">
-            <p className="text-[9px] tracking-[0.35em] uppercase text-[#9A9189] mb-3">
+            <p className="text-[9px] tracking-[0.35em] uppercase text-[#6E665E] mb-3">
               Follow Along
             </p>
             <a
@@ -276,6 +305,7 @@ export default function Home() {
                   src={src}
                   alt="Mēdora lifestyle"
                   fill
+                  sizes="(max-width: 768px) 33vw, 220px"
                   className="object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
                 />
                 <div className="absolute inset-0 bg-[#1C1A18]/0 group-hover:bg-[#1C1A18]/15 transition-colors duration-500" />

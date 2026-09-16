@@ -27,7 +27,7 @@ export default function Footer() {
             Mēdora
           </span>
           <div className="w-6 h-px bg-[#D4C5B0] mt-4 mb-4" />
-          <p className="text-[10px] tracking-[0.15em] uppercase text-[#9A9189] leading-[2]">
+          <p className="text-[10px] tracking-[0.15em] uppercase text-[#6E665E] leading-[2]">
             Crafted in Nairobi.
             <br />
             Worn everywhere.
@@ -36,23 +36,27 @@ export default function Footer() {
 
         {/* Shop */}
         <div>
-          <p className="text-[9px] tracking-[0.3em] uppercase text-[#9A9189] mb-6">
+          <p className="text-[9px] tracking-[0.3em] uppercase text-[#6E665E] mb-6">
             Shop
           </p>
           <ul className="space-y-3.5">
+            {/* These five all pointed at bare /shop, so the footer taxonomy
+                looked like five choices and behaved like one. The drawer
+                already carried the correct category params for the same five
+                categories; the footer now uses them too. */}
             {[
-              "New Arrivals",
-              "Tote Bags",
-              "Shoulder Bags",
-              "Crossbody",
-              "Mini Bags",
+              { label: "New Arrivals", href: "/shop?category=new" },
+              { label: "Tote Bags", href: "/shop?category=totes" },
+              { label: "Shoulder Bags", href: "/shop?category=shoulder" },
+              { label: "Crossbody", href: "/shop?category=crossbody" },
+              { label: "Mini Bags", href: "/shop?category=mini" },
             ].map((item) => (
-              <li key={item}>
+              <li key={item.label}>
                 <Link
-                  href="/shop"
-                  className="link-underline text-[11px] tracking-[0.1em] uppercase text-[#1C1A18] hover:text-[#9A9189] transition-colors duration-300"
+                  href={item.href}
+                  className="link-underline text-[11px] tracking-[0.1em] uppercase text-[#1C1A18] hover:text-[#6E665E] transition-colors duration-300"
                 >
-                  {item}
+                  {item.label}
                 </Link>
               </li>
             ))}
@@ -61,7 +65,7 @@ export default function Footer() {
 
         {/* Help */}
         <div>
-          <p className="text-[9px] tracking-[0.3em] uppercase text-[#9A9189] mb-6">
+          <p className="text-[9px] tracking-[0.3em] uppercase text-[#6E665E] mb-6">
             Help
           </p>
           <ul className="space-y-3.5">
@@ -75,7 +79,7 @@ export default function Footer() {
               <li key={item}>
                 <Link
                   href="/"
-                  className="link-underline text-[11px] tracking-[0.1em] uppercase text-[#1C1A18] hover:text-[#9A9189] transition-colors duration-300"
+                  className="link-underline text-[11px] tracking-[0.1em] uppercase text-[#1C1A18] hover:text-[#6E665E] transition-colors duration-300"
                 >
                   {item}
                 </Link>
@@ -86,10 +90,10 @@ export default function Footer() {
 
         {/* Newsletter */}
         <div>
-          <p className="text-[9px] tracking-[0.3em] uppercase text-[#9A9189] mb-6">
+          <p className="text-[9px] tracking-[0.3em] uppercase text-[#6E665E] mb-6">
             Newsletter
           </p>
-          <p className="text-[11px] text-[#9A9189] leading-[1.8] mb-6">
+          <p className="text-[11px] text-[#6E665E] leading-[1.8] mb-6">
             Be first to know about new collections and exclusive offers.
           </p>
           {subscribed ? (
@@ -103,7 +107,7 @@ export default function Footer() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Your email"
-                className="w-full bg-transparent border-b border-[#1C1A18] py-2.5 text-[11px] tracking-wider text-[#1C1A18] placeholder:text-[#C8C0B8] outline-none focus:border-[#9A9189] transition-colors duration-300"
+                className="w-full bg-transparent border-b border-[#1C1A18] py-2.5 text-[11px] tracking-wider text-[#1C1A18] placeholder:text-[#C8C0B8] outline-none focus:border-[#6E665E] transition-colors duration-300"
               />
               <button
                 type="submit"
@@ -119,7 +123,7 @@ export default function Footer() {
       {/* BOTTOM ROW */}
       <div className="border-t border-[#E0D9D0]">
         <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-[9px] tracking-[0.2em] uppercase text-[#9A9189]">
+          <p className="text-[9px] tracking-[0.2em] uppercase text-[#6E665E]">
             © {new Date().getFullYear()} Mēdora. All rights reserved.
           </p>
 
@@ -128,7 +132,7 @@ export default function Footer() {
               href="https://instagram.com/medora.ke"
               target="_blank"
               rel="noopener noreferrer"
-              className="link-underline text-[9px] tracking-[0.2em] uppercase text-[#9A9189] hover:text-[#1C1A18] transition-colors duration-300"
+              className="link-underline text-[9px] tracking-[0.2em] uppercase text-[#6E665E] hover:text-[#1C1A18] transition-colors duration-300"
             >
               Instagram
             </a>
@@ -136,7 +140,7 @@ export default function Footer() {
               href="https://wa.me/254712345678"
               target="_blank"
               rel="noopener noreferrer"
-              className="link-underline text-[9px] tracking-[0.2em] uppercase text-[#9A9189] hover:text-[#1C1A18] transition-colors duration-300"
+              className="link-underline text-[9px] tracking-[0.2em] uppercase text-[#6E665E] hover:text-[#1C1A18] transition-colors duration-300"
             >
               WhatsApp
             </a>
@@ -145,13 +149,13 @@ export default function Footer() {
           <div className="flex gap-8">
             <Link
               href="/"
-              className="link-underline text-[9px] tracking-[0.2em] uppercase text-[#9A9189] hover:text-[#1C1A18] transition-colors duration-300"
+              className="link-underline text-[9px] tracking-[0.2em] uppercase text-[#6E665E] hover:text-[#1C1A18] transition-colors duration-300"
             >
               Privacy Policy
             </Link>
             <Link
               href="/"
-              className="link-underline text-[9px] tracking-[0.2em] uppercase text-[#9A9189] hover:text-[#1C1A18] transition-colors duration-300"
+              className="link-underline text-[9px] tracking-[0.2em] uppercase text-[#6E665E] hover:text-[#1C1A18] transition-colors duration-300"
             >
               Terms
             </Link>

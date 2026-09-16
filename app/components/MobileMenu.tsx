@@ -36,10 +36,22 @@ export default function MobileMenu({ open, onClose }: Props) {
     };
   }, [open]);
 
+  // Escape closes it. The drawer had no keyboard exit at all: once open, a
+  // keyboard user could only leave it by tabbing through every link.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
+
   return (
     <>
       {/* Backdrop */}
       <div
+        aria-hidden="true"
         onClick={onClose}
         className={`fixed inset-0 bg-[#1C1A18] z-40 transition-opacity duration-400 ${
           open
@@ -48,8 +60,16 @@ export default function MobileMenu({ open, onClose }: Props) {
         }`}
       />
 
-      {/* Drawer */}
+      {/* Drawer. It is always in the DOM and only translated off screen, so
+          without inert every link inside stayed in the tab order while the
+          drawer was shut: a keyboard user tabbing the header fell into an
+          invisible menu. */}
       <div
+        id="mobile-menu"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Site menu"
+        inert={!open}
         className={`fixed top-0 left-0 h-full w-[80vw] max-w-[340px] bg-[#F7F5F2] z-50 flex flex-col transition-transform duration-400 ease-in-out ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
@@ -62,14 +82,19 @@ export default function MobileMenu({ open, onClose }: Props) {
           >
             Mēdora
           </span>
-          <button onClick={onClose} className="text-[#1C1A18]">
-            <X size={18} />
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close the menu"
+            className="text-[#1C1A18]"
+          >
+            <X size={18} aria-hidden="true" />
           </button>
         </div>
 
         {/* Nav links */}
         <nav className="flex-1 px-6 py-10 flex flex-col gap-1 overflow-y-auto">
-          <p className="text-[9px] tracking-[0.3em] uppercase text-[#9A9189] mb-4">
+          <p className="text-[9px] tracking-[0.3em] uppercase text-[#6E665E] mb-4">
             Collection
           </p>
           {navLinks.map((link) => (
@@ -77,14 +102,14 @@ export default function MobileMenu({ open, onClose }: Props) {
               key={link.href}
               href={link.href}
               onClick={onClose}
-              className="py-3 text-[11px] tracking-[0.2em] uppercase text-[#1C1A18] border-b border-[#E0D9D0] hover:text-[#9A9189] transition-colors"
+              className="py-3 text-[11px] tracking-[0.2em] uppercase text-[#1C1A18] border-b border-[#E0D9D0] hover:text-[#6E665E] transition-colors"
             >
               {link.label}
             </Link>
           ))}
 
           <div className="mt-8" />
-          <p className="text-[9px] tracking-[0.3em] uppercase text-[#9A9189] mb-4">
+          <p className="text-[9px] tracking-[0.3em] uppercase text-[#6E665E] mb-4">
             Info
           </p>
           {secondaryLinks.map((link) => (
@@ -92,7 +117,7 @@ export default function MobileMenu({ open, onClose }: Props) {
               key={link.label}
               href={link.href}
               onClick={onClose}
-              className="py-3 text-[11px] tracking-[0.2em] uppercase text-[#9A9189] border-b border-[#E0D9D0] hover:text-[#1C1A18] transition-colors"
+              className="py-3 text-[11px] tracking-[0.2em] uppercase text-[#6E665E] border-b border-[#E0D9D0] hover:text-[#1C1A18] transition-colors"
             >
               {link.label}
             </Link>
@@ -101,7 +126,7 @@ export default function MobileMenu({ open, onClose }: Props) {
 
         {/* Footer of drawer */}
         <div className="px-6 py-6 border-t border-[#E0D9D0]">
-          <p className="text-[9px] tracking-[0.2em] uppercase text-[#9A9189]">
+          <p className="text-[9px] tracking-[0.2em] uppercase text-[#6E665E]">
             @medora.ke
           </p>
         </div>

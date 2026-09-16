@@ -33,13 +33,21 @@ export default function Navbar() {
           {/* Left */}
           <div className="flex items-center gap-5">
             <button
+              type="button"
               onClick={() => setMenuOpen(true)}
-              className="text-[#1C1A18] hover:text-[#9A9189] transition-colors duration-300"
+              aria-label="Open the menu"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              className="text-[#1C1A18] hover:text-[#6E665E] transition-colors duration-300"
             >
-              <Menu size={18} strokeWidth={1.3} />
+              <Menu size={18} strokeWidth={1.3} aria-hidden="true" />
             </button>
-            <button className="text-[#1C1A18] hover:text-[#9A9189] transition-colors duration-300">
-              <Search size={17} strokeWidth={1.3} />
+            <button
+              type="button"
+              aria-label="Search"
+              className="text-[#1C1A18] hover:text-[#6E665E] transition-colors duration-300"
+            >
+              <Search size={17} strokeWidth={1.3} aria-hidden="true" />
             </button>
           </div>
 
@@ -57,15 +65,17 @@ export default function Navbar() {
           <div className="flex items-center gap-5">
             <Link
               href="/wishlist"
-              className="text-[#1C1A18] hover:text-[#9A9189] transition-colors duration-300"
+              aria-label="Wishlist"
+              className="text-[#1C1A18] hover:text-[#6E665E] transition-colors duration-300"
             >
-              <Heart size={17} strokeWidth={1.3} />
+              <Heart size={17} strokeWidth={1.3} aria-hidden="true" />
             </Link>
             <Link
               href="/cart"
-              className="relative text-[#1C1A18] hover:text-[#9A9189] transition-colors duration-300"
+              aria-label="Shopping bag"
+              className="relative text-[#1C1A18] hover:text-[#6E665E] transition-colors duration-300"
             >
-              <ShoppingBag size={17} strokeWidth={1.3} />
+              <ShoppingBag size={17} strokeWidth={1.3} aria-hidden="true" />
               <span className="absolute -top-2 -right-2 bg-[#1C1A18] text-[#F7F5F2] text-[8px] w-4 h-4 rounded-full flex items-center justify-center font-normal">
                 0
               </span>

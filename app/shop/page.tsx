@@ -135,7 +135,7 @@ export default function ShopPage() {
       {/* PAGE HEADER */}
       <div className="border-b border-[#E0D9D0] px-6 py-10 max-w-7xl mx-auto flex items-center justify-between">
         <div>
-          <p className="text-[9px] tracking-[0.35em] uppercase text-[#9A9189] mb-2">
+          <p className="text-[9px] tracking-[0.35em] uppercase text-[#6E665E] mb-2">
             Collection
           </p>
           <h1
@@ -145,7 +145,7 @@ export default function ShopPage() {
             All Bags
           </h1>
         </div>
-        <p className="text-[10px] tracking-widest uppercase text-[#9A9189]">
+        <p className="text-[10px] tracking-widest uppercase text-[#6E665E]">
           {filtered.length} piece{filtered.length !== 1 ? "s" : ""}
         </p>
       </div>
@@ -164,7 +164,7 @@ export default function ShopPage() {
                 className={`py-4 text-[10px] tracking-[0.25em] uppercase whitespace-nowrap border-b-[1.5px] transition-all duration-300 ${
                   active === f.value
                     ? "border-[#1C1A18] text-[#1C1A18]"
-                    : "border-transparent text-[#9A9189] hover:text-[#1C1A18]"
+                    : "border-transparent text-[#6E665E] hover:text-[#1C1A18]"
                 }`}
               >
                 {f.label}
@@ -220,7 +220,7 @@ export default function ShopPage() {
                   <p className="text-[10px] tracking-[0.15em] uppercase text-[#1C1A18]">
                     {p.name}
                   </p>
-                  <p className="text-[10px] text-[#9A9189] mt-1">
+                  <p className="text-[10px] text-[#6E665E] mt-1">
                     {p.subtitle}
                   </p>
                 </div>

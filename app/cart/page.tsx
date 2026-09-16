@@ -74,7 +74,7 @@ export default function CartPage() {
         >
           Your Bag is Empty
         </h1>
-        <p className="text-[11px] tracking-widest uppercase text-[#9A9189] mb-10">
+        <p className="text-[11px] tracking-widest uppercase text-[#6E665E] mb-10">
           Discover the collection
         </p>
         <Link
@@ -102,13 +102,13 @@ export default function CartPage() {
         <div>
           {/* Column headers */}
           <div className="hidden md:grid grid-cols-[1fr_auto_auto] gap-6 pb-4 border-b border-[#E0D9D0]">
-            <p className="text-[9px] tracking-[0.3em] uppercase text-[#9A9189]">
+            <p className="text-[9px] tracking-[0.3em] uppercase text-[#6E665E]">
               Product
             </p>
-            <p className="text-[9px] tracking-[0.3em] uppercase text-[#9A9189]">
+            <p className="text-[9px] tracking-[0.3em] uppercase text-[#6E665E]">
               Qty
             </p>
-            <p className="text-[9px] tracking-[0.3em] uppercase text-[#9A9189]">
+            <p className="text-[9px] tracking-[0.3em] uppercase text-[#6E665E]">
               Total
             </p>
           </div>
@@ -136,7 +136,7 @@ export default function CartPage() {
                 <p className="text-[11px] tracking-[0.15em] uppercase text-[#1C1A18]">
                   {item.name}
                 </p>
-                <p className="text-[10px] text-[#9A9189] mt-1">
+                <p className="text-[10px] text-[#6E665E] mt-1">
                   {item.subtitle}
                 </p>
                 <p className="text-[10px] tracking-wider text-[#1C1A18] mt-2 md:hidden">
@@ -144,7 +144,7 @@ export default function CartPage() {
                 </p>
                 <button
                   onClick={() => removeItem(item.id)}
-                  className="mt-3 text-[9px] tracking-widest uppercase text-[#9A9189] hover:text-[#1C1A18] transition-colors flex items-center gap-1"
+                  className="mt-3 text-[9px] tracking-widest uppercase text-[#6E665E] hover:text-[#1C1A18] transition-colors flex items-center gap-1"
                 >
                   <X size={10} /> Remove
                 </button>
@@ -154,7 +154,7 @@ export default function CartPage() {
               <div className="hidden md:flex items-center border border-[#E0D9D0] h-8">
                 <button
                   onClick={() => updateQty(item.id, item.qty - 1)}
-                  className="w-8 h-full flex items-center justify-center text-[#9A9189] hover:text-[#1C1A18] text-sm"
+                  className="w-8 h-full flex items-center justify-center text-[#6E665E] hover:text-[#1C1A18] text-sm"
                 >
                   −
                 </button>
@@ -163,7 +163,7 @@ export default function CartPage() {
                 </span>
                 <button
                   onClick={() => updateQty(item.id, item.qty + 1)}
-                  className="w-8 h-full flex items-center justify-center text-[#9A9189] hover:text-[#1C1A18] text-sm"
+                  className="w-8 h-full flex items-center justify-center text-[#6E665E] hover:text-[#1C1A18] text-sm"
                 >
                   +
                 </button>
@@ -180,13 +180,13 @@ export default function CartPage() {
         {/* RIGHT — Summary */}
         <div>
           <div className="border border-[#E0D9D0] p-6">
-            <p className="text-[9px] tracking-[0.3em] uppercase text-[#9A9189] mb-6">
+            <p className="text-[9px] tracking-[0.3em] uppercase text-[#6E665E] mb-6">
               Order Summary
             </p>
 
             {/* Subtotal */}
             <div className="flex justify-between mb-3">
-              <span className="text-[11px] tracking-wider uppercase text-[#9A9189]">
+              <span className="text-[11px] tracking-wider uppercase text-[#6E665E]">
                 Subtotal
               </span>
               <span className="text-[11px] tracking-wider text-[#1C1A18]">
@@ -208,7 +208,7 @@ export default function CartPage() {
 
             {/* Shipping */}
             <div className="flex justify-between mb-6">
-              <span className="text-[11px] tracking-wider uppercase text-[#9A9189]">
+              <span className="text-[11px] tracking-wider uppercase text-[#6E665E]">
                 Delivery
               </span>
               <span className="text-[11px] tracking-wider text-[#1C1A18]">
@@ -229,7 +229,7 @@ export default function CartPage() {
 
             {/* Discount Code */}
             <div className="mb-6">
-              <p className="text-[9px] tracking-[0.3em] uppercase text-[#9A9189] mb-3">
+              <p className="text-[9px] tracking-[0.3em] uppercase text-[#6E665E] mb-3">
                 Discount Code
               </p>
               <div className="flex gap-2">
@@ -241,7 +241,7 @@ export default function CartPage() {
                     setCodeError("");
                   }}
                   placeholder="Enter code"
-                  className="flex-1 bg-transparent border border-[#E0D9D0] px-3 py-2.5 text-[11px] tracking-wider text-[#1C1A18] placeholder:text-[#9A9189] outline-none focus:border-[#1C1A18] transition-colors uppercase"
+                  className="flex-1 bg-transparent border border-[#E0D9D0] px-3 py-2.5 text-[11px] tracking-wider text-[#1C1A18] placeholder:text-[#6E665E] outline-none focus:border-[#1C1A18] transition-colors uppercase"
                 />
                 <button
                   onClick={applyCode}
@@ -267,7 +267,7 @@ export default function CartPage() {
               Proceed to Checkout <ChevronRight size={13} />
             </button>
 
-            <p className="text-center text-[9px] tracking-widest uppercase text-[#9A9189] mt-4">
+            <p className="text-center text-[9px] tracking-widest uppercase text-[#6E665E] mt-4">
               Secure checkout · M-Pesa · Visa · Mastercard
             </p>
           </div>
